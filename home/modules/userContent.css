@@ -1,1 +1,5 @@
 * { border-radius: 0px !important; }
+
+pre, code, .blob-code, .blob-code-marker, .react-blob-textarea, .react-line-numbers, .react-code-text {
+    font-family: "JetBrans Mono", monospace !important;
+}
