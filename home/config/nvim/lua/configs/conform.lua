@@ -7,6 +7,7 @@ local options = {
     typescriptreact = { "prettier" },
     nix = { "nixfmt" },
     qml = { "qmlformat" },
+    verilog = { "verible" },
   },
 
   format_on_save = {

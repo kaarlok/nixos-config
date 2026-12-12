@@ -8,13 +8,13 @@ return {
   },
 
   {
-    'Julian/lean.nvim',
-    event = { 'BufReadPre *.lean', 'BufNewFile *.lean' },
+    "Julian/lean.nvim",
+    event = { "BufReadPre *.lean", "BufNewFile *.lean" },
 
     dependencies = {
       -- optional dependencies:
 
-      'nvim-telescope/telescope.nvim', -- for Lean-specific pickers
+      "nvim-telescope/telescope.nvim", -- for Lean-specific pickers
       -- 'andymass/vim-matchup',          -- for enhanced % motion behavior
       -- 'andrewradev/switch.vim',        -- for switch support
       -- 'tomtom/tcomment_vim',           -- for commenting
@@ -145,7 +145,7 @@ return {
       "hrsh7th/cmp-buffer",
       "FelipeLema/cmp-async-path",
       "hrsh7th/cmp-nvim-lua",
-      "rafamadriz/friendly-snippets",
+      -- "rafamadriz/friendly-snippets",
       "micangl/cmp-vimtex",
     },
     config = function()

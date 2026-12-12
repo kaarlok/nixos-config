@@ -41,8 +41,7 @@ local servers = {
   pyright = {},
   zls = {
     cmd = {
-      -- TODO fix
-      "/home/kaki/Documents/custom_zls/zls",
+      "zls",
     },
     enable_build_on_save = true,
     build_on_save_step = "check",
@@ -95,7 +94,14 @@ local servers = {
     },
   },
   verible = {
-    cmd = { "verible-verilog-ls", "--rules_config_search" },
+    cmd = { "verible-verilog-ls", "--rules_config_search", "--lsp_enable_hover" },
+    filetypes = { "verilog", "systemverilog" },
+    root_markers = { "verible.filelist", ".git" },
+  },
+  veridian = {
+    cmd = { "veridian" },
+    filetypes = { "verilog", "systemverilog" },
+    root_markers = { "veridian.yml", ".git" },
   },
 }
 
