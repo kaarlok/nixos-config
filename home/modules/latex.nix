@@ -16,6 +16,9 @@
         tikz-cd
         enumitem
         cleveref
+        titlesec
+        libertinus-fonts # OTF files that fontspec/LuaLaTeX can find
+        fontawesome5 # only if you want icons
         ;
     };
   };
