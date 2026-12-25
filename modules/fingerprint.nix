@@ -15,12 +15,9 @@
       }
     });
   '';
+  # fprintd.enable already turns fprintAuth on for every PAM service (sudo, login, ly, polkit-1, ...);
+  # these just make the important ones explicit.
   security.pam.services.sudo.fprintAuth = true;
   security.pam.services.swaylock.fprintAuth = true;
   security.pam.services.login.fprintAuth = true;
-  # security.pam.services.sddm.fprintAuth = true;
-  security.pam.services.sddm.fprintAuth = false; # was true — this is your real login path
-
-  security.pam.services.polkit.fprintAuth = true;
-
 }

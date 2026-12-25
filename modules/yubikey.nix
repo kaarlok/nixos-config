@@ -24,8 +24,16 @@
 
   security.polkit.enable = true;
   security.soteria.enable = true; # Polkit agent; niri doesn't ship one
+  security.pam.u2f.settings.authfile = pkgs.writeText "u2f_keys" ''
+    kaarlo:YbulQibdOCRZhXSC1kE65OlMAfjX8OQoe2ICvxBF9G78KDWrQwQ3v8CIPcd2+aAwqE64TKbT7/RBWpsHu87o1g==,/WUtiK6Ac8Hwv0aNNmnqgbTn15+FdkmkwzAvFnCaacABXozBrdM6TkflwmPGs31PHU9BeUjExCAo9AxQgjmGiA==,es256,+presence
+  '';
 
-  # Tap only for Polkit prompts. sudo, login and greetd stay password-only.
+  # security.pam.services.sudo.u2fAuth = true;
+  # security.pam.services.swaylock.u2fAuth = true;
+  # security.pam.services.login.u2fAuth = true;
+  # security.pam.services.polkit-1.u2fAuth = true;
+  # Don't set polkit-1.u2fAuth: a tap leaves the key's OTP side
+  # unresponsive for ~2s, which breaks KeePassXC quick unlock (challenge-response on the same key).
   security.pam.u2f = {
     control = "sufficient"; # tap OR password
     settings = {
@@ -33,6 +41,5 @@
       origin = "pam://kaarlo"; # same on every machine, so one key registration works everywhere
     };
   };
-  security.pam.services.polkit-1.u2fAuth = true;
 
 }
