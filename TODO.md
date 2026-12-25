@@ -8,7 +8,8 @@
 - [ ] Secrets manager other than pass (e.g. sops-nix or agenix)
 - [ ] Migrate to nixvim or NVF
 - [ ] Migrate to vim.pack instead of lazy.nvim
-- [ ] veridian (whole verilog setup for nvim)
+- [X] veridian (whole verilog setup for nvim)
+- [ ] Pull autolith from cache
 - [X] Spotify client
 - [X] Proper firefox theming
 # QOL:

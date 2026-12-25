@@ -161,10 +161,6 @@
     substituters = [
       "https://fenix.cachix.org"
       "https://cache.nixos.org/"
-      # autolith's flake advertises symbolics as its cache, and some of autolith's
-      # paths (defingerprinter, fff-c) exist only there. Listing it here instead
-      # of relying on the flake's own nixConfig makes it usable for unprivileged
-      # user builds — a non-trusted user's extra-substituters is ignored.
       "https://symbolics.cachix.org"
       "https://nix-cache.fossi-foundation.org"
     ];
