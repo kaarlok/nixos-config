@@ -50,11 +50,22 @@
 
     # other stuff
     ripgrep
-    anki # for studying
+    # shortcut: nixpkgs anki's offline wheel set lacks meteorjson (orjson's new dep), drop once fixed upstream
+    (anki.overrideAttrs (old: {
+      env = old.env // {
+        UV_FIND_LINKS = symlinkJoin {
+          name = "uv-wheels";
+          paths = [
+            old.env.UV_FIND_LINKS
+            python3Packages.meteorjson.dist
+          ];
+        };
+      };
+    })) # for studying
     miniflux
     codex
 
-    inputs.quickshell.packages.${pkgs.system}.default
+    quickshell
     kdePackages.qtdeclarative
   ];
 

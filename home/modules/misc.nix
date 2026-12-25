@@ -7,6 +7,7 @@
     defaultCacheTtl = 28800; # 8 hours
     maxCacheTtl = 28800;
   };
+  services.ssh-agent.enable = true;
   i18n.inputMethod = {
     enable = true;
     type = "fcitx5";

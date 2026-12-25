@@ -22,6 +22,9 @@ in
 {
   programs.librewolf = {
     enable = true;
+    nativeMessagingHosts = [
+      pkgs.keepassxc
+    ];
 
     policies.ExtensionSettings = {
       "browserpass@maximbaz.com".default_area = "navbar";
@@ -29,6 +32,7 @@ in
       "{d7742d87-e61d-4b78-b8a1-b469842139fa}".default_area = "navbar"; # vimium
       "{3c078156-979c-498b-8990-85f7987dd929}".default_area = "menupanel"; # sidebery
       "sponsorBlocker@ajay.app".default_area = "menupanel";
+      "keepassxc-browser@keepassxc.org".default_area = "navbar";
     };
     policies.DefaultDownloadDirectory = "/home/kaarlo/Downloads"; # TODO don't hardcode
     profiles.default = {
@@ -45,6 +49,7 @@ in
         # unhook # can't find in the nur
         # dearrow # paid
         sponsorblock
+        keepassxc-browser
       ];
       extensions.force = true;
 

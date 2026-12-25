@@ -23,7 +23,7 @@
     ../../modules/fingerprint.nix
     ../../modules/upower.nix
     ../../modules/power-profiles.nix
-    ../../modules/misc.nix
+    ../../modules/yubikey.nix
   ];
 
   # Use the systemd-boot EFI boot loader.
